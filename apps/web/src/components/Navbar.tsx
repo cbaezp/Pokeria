@@ -119,70 +119,73 @@ export function Navbar({ onOpenProfileModal }: NavbarProps) {
                 </button>
 
                 {/* Dropdown Menu */}
+                {/* pt-1 (not mt-1) keeps the gap inside the hover area so the menu stays open */}
                 {isOpen && pillar.subItems && (
-                  <div className="absolute left-0 mt-1 w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-2 z-50 animate-in fade-in slide-in-from-top-1 duration-150">
-                    {/* Header Link to Pillar Hub */}
-                    <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
-                      <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
-                        {pillar.label} Hub
-                      </span>
-                      <Link
-                        href={pillar.href}
-                        className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
-                      >
-                        View Hub <ArrowRight className="w-3 h-3" />
-                      </Link>
-                    </div>
+                  <div className="absolute left-0 top-full pt-1 z-50">
+                    <div className="w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-2 animate-in fade-in slide-in-from-top-1 duration-150">
+                      {/* Header Link to Pillar Hub */}
+                      <div className="px-3 py-2 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                        <span className="text-[10px] font-bold uppercase tracking-wider text-slate-400 font-mono">
+                          {pillar.label} Hub
+                        </span>
+                        <Link
+                          href={pillar.href}
+                          className="text-[11px] font-bold text-emerald-600 dark:text-emerald-400 hover:underline flex items-center gap-1"
+                        >
+                          View Hub <ArrowRight className="w-3 h-3" />
+                        </Link>
+                      </div>
 
-                    <div className="space-y-1 pt-1.5">
-                      {pillar.subItems.map((sub: NavSubItem) => {
-                        const isSubActive =
-                          pathname === sub.href || pathname.startsWith(sub.href + "/");
-                        const SubIcon = sub.icon;
+                      <div className="space-y-1 pt-1.5">
+                        {pillar.subItems.map((sub: NavSubItem) => {
+                          const isSubActive =
+                            pathname === sub.href || pathname.startsWith(sub.href + "/");
+                          const SubIcon = sub.icon;
 
-                        return (
-                          <Link
-                            key={sub.id}
-                            href={sub.href}
-                            className={`flex items-start gap-3 p-2.5 rounded-xl transition-all group ${
-                              isSubActive
-                                ? "bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-500/30"
-                                : "hover:bg-slate-50 dark:hover:bg-slate-800/60"
-                            }`}
-                          >
-                            <div
-                              className={`p-2 rounded-lg shrink-0 mt-0.5 ${
+                          return (
+                            <Link
+                              key={sub.id}
+                              href={sub.href}
+                              className={`flex items-start gap-3 p-2.5 rounded-xl transition-all group ${
                                 isSubActive
-                                  ? "bg-emerald-500 text-white"
-                                  : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-emerald-500/10 group-hover:text-emerald-600"
+                                  ? "bg-emerald-50/70 dark:bg-emerald-950/40 border border-emerald-500/30"
+                                  : "hover:bg-slate-50 dark:hover:bg-slate-800/60"
                               }`}
                             >
-                              <SubIcon className="w-4 h-4" />
-                            </div>
-                            <div className="space-y-0.5 min-w-0 flex-1">
-                              <div className="flex items-center gap-2">
-                                <span
-                                  className={`text-xs font-bold leading-tight ${
-                                    isSubActive
-                                      ? "text-emerald-700 dark:text-emerald-300 font-black"
-                                      : "text-slate-900 dark:text-slate-100 group-hover:text-emerald-600"
-                                  }`}
-                                >
-                                  {sub.label}
-                                </span>
-                                {sub.badge && (
-                                  <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
-                                    {sub.badge}
-                                  </span>
-                                )}
+                              <div
+                                className={`p-2 rounded-lg shrink-0 mt-0.5 ${
+                                  isSubActive
+                                    ? "bg-emerald-500 text-white"
+                                    : "bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 group-hover:bg-emerald-500/10 group-hover:text-emerald-600"
+                                }`}
+                              >
+                                <SubIcon className="w-4 h-4" />
                               </div>
-                              <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug line-clamp-1">
-                                {sub.description}
-                              </p>
-                            </div>
-                          </Link>
-                        );
-                      })}
+                              <div className="space-y-0.5 min-w-0 flex-1">
+                                <div className="flex items-center gap-2">
+                                  <span
+                                    className={`text-xs font-bold leading-tight ${
+                                      isSubActive
+                                        ? "text-emerald-700 dark:text-emerald-300 font-black"
+                                        : "text-slate-900 dark:text-slate-100 group-hover:text-emerald-600"
+                                    }`}
+                                  >
+                                    {sub.label}
+                                  </span>
+                                  {sub.badge && (
+                                    <span className="px-1.5 py-0.2 rounded text-[9px] font-mono font-bold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400">
+                                      {sub.badge}
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="text-[11px] text-slate-500 dark:text-slate-400 leading-snug line-clamp-1">
+                                  {sub.description}
+                                </p>
+                              </div>
+                            </Link>
+                          );
+                        })}
+                      </div>
                     </div>
                   </div>
                 )}
