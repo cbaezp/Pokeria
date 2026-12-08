@@ -119,7 +119,6 @@ export function Navbar({ onOpenProfileModal }: NavbarProps) {
                 </button>
 
                 {/* Dropdown Menu */}
-                {/* pt-1 (not mt-1) keeps the gap inside the hover area so the menu stays open */}
                 {isOpen && pillar.subItems && (
                   <div className="absolute left-0 top-full pt-1 z-50">
                     <div className="w-80 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-xl p-2 animate-in fade-in slide-in-from-top-1 duration-150">
